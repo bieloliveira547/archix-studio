@@ -1,7 +1,7 @@
 import { and, eq, isNull } from "drizzle-orm";
 import { drizzle } from "drizzle-orm/mysql2";
 import mysql from "mysql2/promise";
-import { InsertUser, users } from "../drizzle/schema";
+import { InsertProject, InsertUser, projects, users } from "../drizzle/schema";
 import { ENV } from './_core/env';
 
 // The managed database closes a connection after about 340 seconds without
@@ -212,4 +212,22 @@ export async function updateUserTeamRole(
   return { updated: getAffectedRows(result) === 1 };
 }
 
-// TODO: add feature queries here as your schema grows.
+export async function getProjectById(id: string) {
+  const db = await getDb();
+  if (!db) return undefined;
+  const result = await db.select().from(projects).where(eq(projects.id, id)).limit(1);
+  return result.length > 0 ? result[0] : undefined;
+}
+
+export async function saveProject(project: InsertProject) {
+  const db = await getDb();
+  if (!db) return { persisted: false };
+  await db.insert(projects).values(project).onDuplicateKeyUpdate({
+    set: {
+      projectName: project.projectName,
+      state: project.state,
+      updatedAt: new Date(),
+    },
+  });
+  return { persisted: true };
+}
