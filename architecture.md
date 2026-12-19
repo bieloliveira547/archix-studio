@@ -42,12 +42,14 @@ Essência: **um estúdio inteligente que transforma intenção em decisões espa
 Wordmark em caixa alta com espaçamento controlado e marcador `⌘` geométrico simplificado. Cor proprietária: cobre queimado `#c8865d`.
 
 ## Arquitetura técnica
-- **Frontend:** React + TypeScript + Vite, com estado de projeto local e sincronização opcional via tRPC.
+- **Superfícies:** React + TypeScript + Vite para a estação web e Expo/React Native para Android/iOS, com a mesma paleta, linguagem de interação e contrato serializável de projeto.
+- **Frontend web:** React + TypeScript + Vite, com estado de projeto local e sincronização opcional via tRPC.
+- **Frontend mobile:** `mobile/App.tsx` com navegação compacta por abas, modais para catálogo/inspetor/copiloto, persistência local preparada para sincronização e componentes React Native sem dependência de DOM.
 - **Modelo:** `ProjectState` serializável contendo dimensões, paredes, itens, materiais, iluminação e seleção.
 - **Visualização:** SVG responsivo para planta 2D; composição CSS 3D em perspectiva para a primeira iteração, mantendo o mesmo modelo de objetos. A camada está pronta para trocar o renderer por Three.js sem mudar o contrato do estado.
 - **Persistência:** localStorage para resposta imediata e tabela MySQL `projects` através de tRPC para salvar versões nomeadas. Fallback local é seguro quando o banco não está disponível.
-- **IA:** copiloto local baseado em intenções simples, com fallback sem chave externa. A fronteira do serviço fica separada para receber o LLM gerenciado depois.
+- **IA:** copiloto local baseado em intenções simples nas duas superfícies, com fallback sem chave externa. A fronteira do serviço fica separada para receber o LLM gerenciado depois.
 - **Validação:** funções puras de metragem, serialização do projeto, undo/redo e comandos do copiloto testadas com Vitest.
 
 ## Limitações atuais deliberadas
-A perspectiva 3D atual é um renderer CSS interativo, não um motor WebGL completo. Ela representa escala relativa, materiais e objetos, mas ainda não fornece colisão física, orbit controls de câmera ou exportação PDF rasterizada. O modelo de domínio não muda quando o renderer Three.js for introduzido.
+A perspectiva 3D atual é um renderer CSS interativo no web e uma composição visual compacta no mobile, não um motor WebGL completo. Ela representa escala relativa, materiais e objetos, mas ainda não fornece colisão física, orbit controls de câmera ou exportação PDF rasterizada. O modelo de domínio não muda quando o renderer Three.js/Expo GL for introduzido. O runtime mobile gerenciado e os builds de loja dependem de uma sessão Mobile Dev dedicada; esta sessão já está vinculada ao projeto web.

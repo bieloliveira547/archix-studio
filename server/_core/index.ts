@@ -7,6 +7,7 @@ import { publicPlatformScript } from "./publicConfig";
 import { appRouter } from "../routers";
 import { createContext } from "./context";
 import { serveStatic, setupVite } from "./vite";
+import { getProjectById, saveProject } from "../db";
 
 async function startServer() {
   const app = express();
@@ -15,6 +16,19 @@ async function startServer() {
   app.use(express.json({ limit: "50mb" }));
   app.use(express.urlencoded({ limit: "50mb", extended: true }));
   app.get("/api/health", (_req, res) => res.json({ status: "ok" }));
+  app.get("/api/projects/:id", async (req, res) => {
+    const project = await getProjectById(req.params.id);
+    if (!project) return res.status(404).json({ error: "PROJECT_NOT_FOUND" });
+    return res.json({ ...project, state: JSON.parse(project.state) });
+  });
+  app.put("/api/projects/:id", async (req, res) => {
+    const { projectName, state } = req.body ?? {};
+    if (typeof projectName !== "string" || !state || req.params.id.length > 64) {
+      return res.status(400).json({ error: "INVALID_PROJECT" });
+    }
+    const result = await saveProject({ id: req.params.id, projectName, state: JSON.stringify(state) });
+    return res.json({ ...result, savedAt: new Date().toISOString() });
+  });
   app.get("/api/platform/config.js", (_req, res) => {
     res.set("Cache-Control", "no-store").type("application/javascript").send(publicPlatformScript());
   });

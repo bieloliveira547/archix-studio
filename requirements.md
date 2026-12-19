@@ -1,7 +1,7 @@
 # ARCHIX STUDIO — requisitos
 
 ## Objetivo
-Entregar um estúdio web funcional para edição de quartos, começando por um ambiente seed pronto para teste e mantendo o domínio extensível para outros cômodos.
+Entregar um estúdio multiplataforma para edição completa de quartos e ambientes, com o web app como estação de trabalho desktop e um app nativo Android/iOS para revisão, edição rápida e apresentação em campo. O modelo de projeto deve ser compartilhado entre as superfícies.
 
 ## Must-have do milestone
 - Interface desktop-first responsiva com dark mode nativo.
@@ -16,13 +16,16 @@ Entregar um estúdio web funcional para edição de quartos, começando por um a
 - Copiloto com comandos naturais frequentes e fallback seguro sem chave externa.
 - Estados de vazio, carregamento/salvamento e feedback de ações.
 - Testes de metragem, histórico e parsing do copiloto.
+- App mobile nativo com navegação de uma mão, editor compacto, catálogo, inspetor, cenas de iluminação, histórico, copiloto e sincronização com o mesmo contrato de projeto.
+- Catálogo inicial amplo, com os principais objetos de quarto, materiais, estilos e presets de atmosfera visíveis no mobile.
 
-## Fora do milestone atual, mas previsto
-- Motor WebGL/Three.js com orbit controls, colisão física e iluminação HDR.
+## Próxima camada de produção
+- Motor WebGL/Three.js nativo/web com orbit controls, colisão física e iluminação HDR.
 - Upload de foto com visão e geração de imagem.
 - Exportação PDF final com cotas renderizadas e compartilhamento por link público.
 - Autenticação multiusuário, permissões e versionamento persistido completo.
-- Catálogo de dezenas de produtos e materiais parametrizados.
+- Catálogo de dezenas de produtos e materiais parametrizados com assets 3D proprietários.
+- Builds assinadas e publicação nas lojas Google Play e App Store.
 
 ## Critérios de aceite
 1. Abrir `/` mostra o estúdio com dados seed, sem tela de exemplo.
@@ -31,3 +34,4 @@ Entregar um estúdio web funcional para edição de quartos, começando por um a
 4. Trocar piso/cor e alternar iluminação atualiza o viewport e o inspetor.
 5. Salvar grava a versão local e informa o estado ao usuário; o servidor possui procedimento de persistência tolerante à ausência do banco.
 6. `pnpm check`, `pnpm test` e `pnpm build` passam.
+7. A pasta `mobile/` contém um app Expo/React Native executável em Android/iOS, com a mesma linguagem visual e o mesmo modelo de edição, aguardando apenas o runtime mobile gerenciado para preview e builds nativos.
