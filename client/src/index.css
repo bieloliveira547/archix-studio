@@ -198,3 +198,73 @@ input, textarea { outline: none; }
 
 @media (max-width: 1250px) { .topbar { gap: 12px; padding: 0 12px; }.project-context { min-width: 205px; }.catalog-panel { width: 224px; flex-basis: 224px; }.inspector-panel { width: 250px; flex-basis: 250px; }.view-switcher { max-width: 330px; }.view-switcher button { padding: 7px 5px; }.top-actions .text-button { padding: 0 7px; }.save-status { right: 263px; } }
 @media (max-width: 1120px) { .catalog-panel { width: 212px; flex-basis: 212px; }.inspector-panel { width: 235px; flex-basis: 235px; }.project-context { display: none; }.view-switcher { margin-left: 0; }.metrics-strip { padding-left: 8px; padding-right: 8px; }.metric-card { padding-left: 8px; padding-right: 8px; } }
+
+/* Responsive editor layout: panels become overlays on phones while the workspace keeps its full width. */
+@media (max-width: 900px) {
+  html, body, #root { width: 100%; min-width: 0; }
+  body { min-width: 0; overflow: hidden; }
+  .app-shell { width: 100%; min-width: 0; min-height: 0; }
+  .topbar { min-height: 58px; height: auto; flex-wrap: wrap; gap: 7px 10px; padding: 8px 10px; }
+  .brand-lockup { min-width: 0; flex: 1 1 auto; }
+  .brand-name { font-size: 13px; }
+  .brand-kicker { font-size: 8px; }
+  .top-actions { margin-left: auto; }
+  .top-actions .text-button, .top-actions .copilot-button { display: none; }
+  .history-actions { padding-right: 3px; margin-right: 0; }
+  .view-switcher { order: 5; flex: 1 0 100%; width: 100%; max-width: none; overflow-x: auto; margin: 0; }
+  .view-switcher button { flex: 1 0 auto; min-width: 92px; }
+  .studio-body { min-height: 0; }
+  .catalog-panel, .inspector-panel { position: absolute; top: 0; bottom: 0; width: min(82vw, 300px); flex-basis: auto; box-shadow: 0 18px 50px rgba(0,0,0,.42); }
+  .catalog-panel { left: 0; }
+  .inspector-panel { right: 0; border-left: 1px solid var(--line); }
+  .workspace { width: 100%; min-width: 0; }
+  .workspace-toolbar { padding: 0 10px; }
+  .breadcrumbs { min-width: 0; overflow: hidden; white-space: nowrap; }
+  .breadcrumbs span, .breadcrumbs svg { display: none; }
+  .breadcrumbs strong { overflow: hidden; text-overflow: ellipsis; }
+  .workspace-tools { gap: 5px; }
+  .coordinate-readout { display: none; }
+  .viewport { padding: 8px; gap: 8px; }
+  .viewport.is-split { flex-direction: column; }
+  .viewport.is-split .viewport-pane { min-height: 220px; }
+  .viewport-pane { border-radius: 5px; }
+  .pane-heading { padding: 0 9px; }
+  .floorplan-wrap { padding: 8px; }
+  .plan-legend { left: 8px; right: 8px; gap: 7px; font-size: 8px; }
+  .scene-caption { padding: 0 8px; font-size: 8px; }
+  .scene-caption .scene-status { display: none; }
+  .metrics-strip { height: auto; flex: 0 0 auto; grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 1px 8px 0; }
+  .metric-card { min-width: 0; padding: 8px; }
+  .metric-card strong { font-size: 14px; }
+  .metric-trend { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .quick-tools { justify-content: flex-start; overflow-x: auto; padding: 0 8px; }
+  .quick-tools button { flex: 0 0 auto; }
+  .quick-separator { flex: 0 0 auto; }
+  .save-status { right: 8px; bottom: 8px; max-width: calc(100% - 16px); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .mobile-panel-toggle { display: flex; position: absolute; top: 9px; z-index: 12; width: 30px; height: 30px; align-items: center; justify-content: center; border: 1px solid #394550; border-radius: 5px; color: #c0cbd5; background: #1b2229; }
+  .mobile-panel-toggle.left { left: 9px; }
+  .show-inspector-button { right: 9px; top: 9px; }
+  .copilot-drawer { top: 8px; right: 8px; bottom: 8px; width: min(92vw, 360px); }
+}
+
+@media (max-width: 480px) {
+  .topbar { padding: 7px 8px; }
+  .brand-mark { width: 19px; height: 19px; }
+  .brand-mark::before { height: 26px; }
+  .brand-mark::after { width: 26px; }
+  .brand-mark span { width: 6px; height: 6px; }
+  .brand-name { font-size: 11px; }
+  .top-actions .icon-button { width: 28px; height: 28px; }
+  .view-switcher button { min-width: 82px; padding-left: 6px; padding-right: 6px; font-size: 9px; }
+  .viewport { padding: 6px; gap: 6px; }
+  .viewport.is-split .viewport-pane { min-height: 185px; }
+  .pane-heading { height: 35px; flex-basis: 35px; }
+  .pane-heading strong { font-size: 10px; }
+  .pane-tag { font-size: 8px; }
+  .viewport-badge { left: 14px; bottom: 76px; font-size: 8px; }
+  .metric-label { font-size: 8px; }
+  .metric-card strong { font-size: 12px; }
+  .metric-trend { font-size: 8px; }
+  .quick-tools button { padding: 0 7px; font-size: 9px; }
+  .after-overlay { inset: 6px; }
+}
